@@ -1,186 +1,283 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#54264f">
 
-<title>NASLIN BOOKS</title>
+  <title>NASLIN BOOKS | Histórias que merecem ser eternas</title>
 
-<meta name="theme-color" content="#54264f">
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NASLIN BOOKS">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-* {
-    box-sizing: border-box;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-body {
-    margin: 0;
-    font-family: Georgia, serif;
-    background: #fff7fa;
-    color: #43243c;
-}
+    body {
+      font-family: Georgia, serif;
+      background: #fff9fc;
+      color: #352334;
+    }
 
-header {
-    background: #54264f;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
+    header {
+      background: #54264f;
+      color: white;
+      padding: 22px 7%;
+      text-align: center;
+    }
 
-header h1 {
-    letter-spacing: 6px;
-    font-size: 32px;
-}
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 3px;
+    }
 
-nav {
-    background: #713c68;
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    padding: 16px 5px;
-}
+    header p {
+      margin-top: 8px;
+      color: #f3d9e8;
+      font-style: italic;
+    }
 
-nav a {
-    color: white;
-    text-decoration: none;
-}
+    nav {
+      background: #3d1939;
+      padding: 15px 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
 
-.hero {
-    background: #f3d9e8;
-    text-align: center;
-    padding: 75px 20px;
-}
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
 
-.hero h2 {
-    font-size: 34px;
-}
+    nav a:hover {
+      color: #f3b8d7;
+    }
 
-.hero p {
-    line-height: 1.8;
-}
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: linear-gradient(135deg, #f3d9e8, #fff9fc);
+    }
 
-.button {
-    display: inline-block;
-    background: #54264f;
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    margin-top: 15px;
-}
+    .hero h2 {
+      font-size: 36px;
+      color: #54264f;
+      margin-bottom: 18px;
+    }
 
-section {
-    padding: 45px 18px;
-    text-align: center;
-}
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.7;
+      font-size: 17px;
+    }
 
-.books {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 22px;
-}
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 25px;
+      background: #54264f;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+    }
 
-.book {
-    background: white;
-    width: 280px;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px #e5d5df;
-}
+    section {
+      padding: 65px 8%;
+    }
 
-.cover {
-    height: 210px;
-    background: linear-gradient(140deg,#54264f,#d69ab9);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    font-size: 23px;
-}
+    .section-title {
+      text-align: center;
+      color: #54264f;
+      font-size: 29px;
+      margin-bottom: 35px;
+    }
 
-.book button {
-    background: #54264f;
-    color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 20px;
-}
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
 
-.about {
-    background: #f3d9e8;
-    line-height: 1.8;
-}
+    .book {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px #54264f15;
+      border: 1px solid #f0dce9;
+    }
 
-footer {
-    background: #54264f;
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-</style>
+    .book-cover {
+      height: 220px;
+      background: #ead2e3;
+      color: #54264f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .book h3 {
+      color: #54264f;
+      margin-bottom: 12px;
+    }
+
+    .book p {
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .about, .publish {
+      text-align: center;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .publish {
+      background: #f3d9e8;
+      padding: 40px 25px;
+      border-radius: 15px;
+    }
+
+    footer {
+      background: #3d1939;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 500px) {
+      .hero h2 {
+        font-size: 29px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-<h1>NASLIN BOOKS</h1>
-<p>Histórias que merecem ser eternas.</p>
-</header>
+  <header>
+    <h1>NASLIN BOOKS</h1>
+    <p>Histórias que merecem ser eternas.</p>
+  </header>
 
-<nav>
-<a href="#home">Início</a>
-<a href="#library">Biblioteca</a>
-<a href="#about">Autora</a>
-</nav>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#biblioteca">Biblioteca</a>
+    <a href="#autores">Autores</a>
+    <a href="#publicar">Publicar um livro</a>
+    <a href="#sobre">Sobre nós</a>
+  </nav>
 
-<div class="hero" id="home">
-<h2>Um universo de histórias.</h2>
-<p>Descobre histórias que despertam emoções e permanecem na memória.</p>
-<a href="#library" class="button">Explorar biblioteca</a>
-</div>
+  <main>
 
-<section id="library">
-<h2>📚 Nossa Biblioteca</h2>
-<p>Conhece as obras de Nilsan Lopes.</p>
+    <section class="hero" id="inicio">
+      <h2>Onde cada história encontra o seu lugar.</h2>
+      <p>
+        Bem-vindo à NASLIN BOOKS, uma livraria digital dedicada
+        a histórias, ideias e escritores. Descubra livros,
+        conheça autores e encontre histórias que ficam consigo.
+      </p>
+      <a href="#biblioteca" class="button">Explorar biblioteca</a>
+    </section>
 
-<div class="books">
+    <section id="biblioteca">
+      <h2 class="section-title">A nossa biblioteca</h2>
 
-<div class="book">
-<div class="cover">Naslin Eternamente Viva</div>
-<h3>Naslin Eternamente Viva</h3>
-<p>Uma história de emoções, desafios e descobertas.</p>
-<p><b>Autora:</b> Nilsan Lopes</p>
-<button onclick="alert('Livro em preparação!')">Conhecer livro</button>
-</div>
+      <div class="books">
 
-<div class="book">
-<div class="cover">Um Dia Qualquer de um Adolescente</div>
-<h3>Um Dia Qualquer de um Adolescente</h3>
-<p>Uma narrativa sobre a adolescência e a vida.</p>
-<p><b>Autora:</b> Nilsan Lopes</p>
-<button onclick="alert('Livro em preparação!')">Conhecer livro</button>
-</div>
+        <article class="book">
+          <div class="book-cover">
+            Naslin Eternamente Viva
+          </div>
+          <h3>Naslin Eternamente Viva</h3>
+          <p>Uma obra de Nilsan Lopes.</p>
+          <a href="#sobre" class="button">Conhecer a autora</a>
+        </article>
 
-</div>
-</section>
+        <article class="book">
+          <div class="book-cover">
+            Um Dia Qualquer de um Adolescente
+          </div>
+          <h3>Um Dia Qualquer de um Adolescente</h3>
+          <p>Uma obra de Nilsan Lopes.</p>
+          <a href="#sobre" class="button">Conhecer a autora</a>
+        </article>
 
-<section class="about" id="about">
-<h2>Sobre a autora</h2>
-<h3>Nilsan Lopes</h3>
-<p>Escritora e fundadora da NASLIN BOOKS.</p>
-<p>Cada história é um novo universo.</p>
-</section>
+      </div>
+    </section>
 
-<footer>
-<h2>NASLIN BOOKS</h2>
-<p>Histórias que merecem ser eternas.</p>
-<p>© 2026 NASLIN BOOKS</p>
-</footer>
+    <section id="autores">
+      <h2 class="section-title">Os nossos autores</h2>
+
+      <div class="about">
+        <p>
+          A NASLIN BOOKS é um espaço para escritores e leitores.
+          Acreditamos que cada autor tem uma voz e que cada história
+          merece a oportunidade de ser descoberta.
+        </p>
+      </div>
+    </section>
+
+    <section id="publicar">
+      <div class="publish">
+        <h2 class="section-title">Tens uma história para contar?</h2>
+
+        <p>
+          A NASLIN BOOKS pretende abrir as portas a escritores
+          independentes que desejam apresentar as suas obras
+          ao mundo.
+        </p>
+
+        <p>
+          As propostas serão analisadas antes da publicação.
+          Em breve, estará disponível o sistema de submissão
+          de livros.
+        </p>
+
+        <a href="#sobre" class="button">Conhecer a NASLIN BOOKS</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2 class="section-title">Sobre a NASLIN BOOKS</h2>
+
+      <div class="about">
+        <p>
+          A NASLIN BOOKS nasceu da paixão pela escrita,
+          pela criatividade e pelo poder das histórias.
+        </p>
+
+        <p>
+          Queremos construir uma comunidade onde leitores
+          e escritores possam encontrar-se através dos livros.
+        </p>
+
+        <p><strong>Histórias que merecem ser eternas.</strong></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>NASLIN BOOKS © 2026</p>
+    <p>Uma casa para histórias e escritores.</p>
+  </footer>
 
 </body>
 </html>
