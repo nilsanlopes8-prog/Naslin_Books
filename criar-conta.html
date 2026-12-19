@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Criar conta | NASLIN BOOKS</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fff9fc;
+  color: #352334;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 35px 28px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #54264f20;
+}
+
+.logo {
+  text-align: center;
+  color: #54264f;
+  font-size: 29px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.subtitle {
+  text-align: center;
+  color: #99708f;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+h2 {
+  text-align: center;
+  color: #54264f;
+  margin: 30px 0 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5c9dc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #54264f;
+}
+
+.account-types {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.type {
+  flex: 1;
+  border: 2px solid #ead5e4;
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff9fc;
+}
+
+.type input {
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.type strong {
+  display: block;
+  color: #54264f;
+  margin-bottom: 7px;
+}
+
+.type small {
+  color: #80677b;
+  line-height: 1.4;
+}
+
+.type:has(input:checked) {
+  border-color: #54264f;
+  background: #f6e8f1;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #54264f;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #71376a;
+}
+
+.login {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.login a {
+  color: #54264f;
+  font-weight: bold;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #54264f;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.message {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f6e8f1;
+  color: #54264f;
+  text-align: center;
+  line-height: 1.5;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">NASLIN BOOKS</div>
+
+  <p class="subtitle">
+    Histórias que merecem ser eternas.
+  </p>
+
+  <h2>Criar a minha conta</h2>
+
+  <form id="registerForm">
+
+    <label for="name">Nome completo</label>
+    <input
+      type="text"
+      id="name"
+      placeholder="O teu nome completo"
+      required
+    >
+
+    <label for="email">Endereço de e-mail</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="exemplo@email.com"
+      required
+    >
+
+    <label for="password">Palavra-passe</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Mínimo de 8 caracteres"
+      minlength="8"
+      required
+    >
+
+    <label for="confirmPassword">
+      Confirmar palavra-passe
+    </label>
+
+    <input
+      type="password"
+      id="confirmPassword"
+      placeholder="Repete a palavra-passe"
+      minlength="8"
+      required
+    >
+
+    <label>Que tipo de conta pretendes criar?</label>
+
+    <div class="account-types">
+
+      <label class="type">
+        <input
+          type="radio"
+          name="accountType"
+          value="leitor"
+          required
+        >
+
+        <strong>📖 Leitor</strong>
+
+        <small>
+          Quero descobrir e ler histórias.
+        </small>
+      </label>
+
+      <label class="type">
+        <input
+          type="radio"
+          name="accountType"
+          value="escritor"
+          required
+        >
+
+        <strong>✍️ Escritor</strong>
+
+        <small>
+          Quero apresentar e publicar os meus livros.
+        </small>
+      </label>
+
+    </div>
+
+    <button type="submit">
+      Criar minha conta
+    </button>
+
+    <div class="message" id="message"></div>
+
+  </form>
+
+  <p class="login">
+    Já tens uma conta?
+    <a href="entrar.html">Iniciar sessão</a>
+  </p>
+
+  <a href="index.html" class="back">
+    ← Voltar à página inicial
+  </a>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const password = document.getElementById("password").value;
+  const confirmation = document.getElementById("confirmPassword").value;
+  const accountType = document.querySelector('input[name="accountType"]:checked');
+  const message = document.getElementById("message");
+
+  if (password !== confirmation) {
+    message.style.display = "block";
+    message.textContent = "As palavras-passe não coincidem.";
+    return;
+  }
+
+  if (!accountType) {
+    message.style.display = "block";
+    message.textContent = "Seleciona o tipo de conta.";
+    return;
+  }
+
+  message.style.display = "block";
+
+  message.textContent =
+    "O formulário está preparado! A criação de contas será ativada quando ligarmos o sistema de autenticação da NASLIN BOOKS.";
+});
+</script>
+
+</body>
+</html>
